@@ -1,0 +1,11 @@
+{
+  "name": "cage-uei-format-lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Format checker for US federal contractor identifiers: CAGE code (5 characters), SAM.gov UEI (12 characters, no I or O), DUNS (9 digits) and NAICS (6 digits), with a CSV batch linter and duplicate detection. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "cage-lint": "bin/cage-lint.js" },
+  "main": "src/lint.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/cage-lint.js examples/vendors.csv" }
+}

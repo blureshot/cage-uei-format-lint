@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CAGE code, SAM.gov UEI, DUNS and NAICS format checker</title>
+<meta name="description" content="Check the format of CAGE codes (5 characters), SAM.gov UEI (12 characters, no I or O), DUNS (9 digits) and NAICS (6 digits) one by one or as a pasted CSV list, with duplicates. Runs in your browser.">
+<link rel="canonical" href="https://blureshot.github.io/cage-uei-format-lint/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Cpath d='M4 8l3 3 5-6' stroke='%23fff' stroke-width='1.8' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CAGE code, SAM.gov UEI, DUNS and NAICS format checker</h1>
+  <p class="lead">Paste one code or a whole vendor list. The page checks each value against the published format: CAGE 5 characters, UEI 12 characters, letters I and O not used in either, DUNS 9 digits, NAICS 6 digits with a valid sector. Format only, nothing is looked up and nothing leaves your browser.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>One value</h2>
+    <label>Code<input id="one" type="text" value="1AB23" autocomplete="off" spellcheck="false"></label>
+    <label>Type<select id="type"><option value="">Detect from length</option><option value="cage">CAGE</option><option value="uei">UEI</option><option value="duns">DUNS</option><option value="naics">NAICS</option></select></label>
+    <p class="big" id="one-res">-</p>
+    <p class="msg" id="one-msg"></p>
+  </section>
+  <section class="card">
+    <h2>List or CSV</h2>
+    <label>One value per line, or CSV with columns named cage, uei, duns, naics<textarea id="list" spellcheck="false">company,cage_code,uei,duns,naics
+Example Builders,1AB23,ZQGGHJH74DW7,123456789,236220
+Sample Machining,5O9K1,QWERTY1234IO,12-345-678,332710
+Test Logistics,K1234,ABCDEFGH1234,1234567890123,484121
+Demo Services,1AB23,ZQGGHJH74DW7,987654321,995000</textarea></label>
+    <p class="msg" id="sum"></p>
+  </section>
+  <section class="card wide">
+    <h2>Results</h2>
+    <table id="tbl"><thead><tr><th>Line</th><th>Column</th><th>Type</th><th>Value</th><th>Result</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section class="card wide">
+    <h2>Formats</h2>
+    <table>
+      <tr><th>Code</th><th>Format</th><th>Notes</th></tr>
+      <tr><td>CAGE</td><td>5 characters, A-Z and 0-9, no I or O</td><td>Codes of US entities usually have a digit in positions 1 and 5; NCAGE codes of entities outside the US have a letter there</td></tr>
+      <tr><td>UEI (SAM.gov)</td><td>12 characters, A-Z and 0-9, no I or O</td><td>Replaced DUNS for federal awards on April 4, 2022</td></tr>
+      <tr><td>DUNS</td><td>9 digits</td><td>Dashes and spaces are ignored; 13 digits = DUNS+4</td></tr>
+      <tr><td>NAICS</td><td>6 digits</td><td>First two digits must be a NAICS sector (11 to 92)</td></tr>
+    </table>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/cage-uei-format-lint">GitHub</a>. A valid format does not mean the code is assigned or active. To look up the entity behind a CAGE code, use <a href="https://cagelookup.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=cage-uei-format-lint" rel="noopener">CAGELookup</a>.</p>
+</footer>
+<script src="src/lint.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
