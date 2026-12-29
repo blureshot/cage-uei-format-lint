@@ -44,6 +44,23 @@ CSV: comma, semicolon or tab separated, quoted fields supported. Columns are rec
 
 The example values in `examples/vendors.csv` are made up for the tests.
 
+## Homebrew
+
+```sh
+brew install blureshot/tap/cage-uei-format-lint
+cage-lint --help
+```
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/cage-uei-format-lint --value 1AB23
+docker run --rm ghcr.io/blureshot/cage-uei-format-lint --value ZQGGHJH74DW7 --type uei
+docker run --rm -i ghcr.io/blureshot/cage-uei-format-lint - < vendors.csv
+```
+
 ## Library
 
 ```js
